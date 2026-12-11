@@ -1,0 +1,117 @@
+export type Excerpt = { original: string; zh: string }
+export type Interview = {
+  year: string; source: string; titleZh: string; lang: string; url: string;
+  summaryZh: string; excerpts: Excerpt[]
+}
+export type InventoryItem = { year: string; source: string; titleZh: string; lang: string; url: string; note?: string }
+
+// 节选为短句引用，中文为本站译文；完整访谈请点原文链接阅读。
+export const featuredInterviews: Interview[] = [
+  { year:'1996', source:'Time 国际版 · Michael Walsh', titleZh:'《尤利西斯的凝视》特稿', lang:'英文', url:'http://www.musicolog.com/eleni_ulysses.asp',
+    summaryZh:'英文世界引用率最高的源头文本。“希腊最雄辩的在世作曲家”“第十位缪斯”都出自这里。谈传统乐器与爵士、古典的相遇，以及《尤利西斯的凝视》主题一夜成形。',
+    excerpts:[
+      { original:'I like marrying sounds I know — Greek traditional folk to jazz or classical. I feel like a painter, taking dabs of color from a wide variety of sources.', zh:'我喜欢把我熟悉的声音联姻——希腊传统民间音乐，与爵士或古典。我觉得自己像个画家，从四面八方蘸取颜色。' },
+      { original:'This search for the lost gaze of innocence, and return to pristine, true feelings and faith, is what inspired me.', zh:'寻找那失落的天真凝视，回到原初、真实的情感与信仰——这正是激发我的东西。' } ] },
+  { year:'1999', source:'FolkWorld 第9期 · Colin Jones', titleZh:'未被发现的瑰宝', lang:'英文', url:'https://www.folkworld.eu/9/e/eleni.html',
+    summaryZh:'早期英文介绍。谈《罗莎》获奖、与安哲罗普洛斯相识，以及加巴雷克如何走进她的音乐。',
+    excerpts:[ { original:'He is able to go into a composition without any folkloristic rhetoric and go straight to the essential.', zh:'他能走进一首作品，不带任何民俗式的修辞，直抵本质。（谈萨克斯手扬·加巴雷克）' } ] },
+  { year:'2004', source:'ECM《哭泣的草原》专辑文案', titleZh:'智识的亲和', lang:'英文', url:'https://ecmrecords.com/product/the-weeping-meadow-film-by-theo-angelopoulos-eleni-karaindrou/',
+    summaryZh:'含她大量直接引语：与安哲罗普洛斯二十年的合作、2001年在北希腊干涸湖床上勘景的梦、流亡乐手们的身世。',
+    excerpts:[
+      { original:'There was an intellectual affinity between us, a common aesthetic direction.', zh:'我们之间有一种智识上的亲和，一种共同的美学方向。' },
+      { original:'I felt the music become the bridge connecting before and after, travelling in time along with the heroes of the story…', zh:'我感到音乐成了连接过去与未来的桥，陪着故事里的人物在时间中旅行……' } ] },
+  { year:'2006', source:'ECM《离散挽歌》专辑文案', titleZh:'相隔2500年的同一个故事', lang:'英文', url:'https://www.marbecks.co.nz/detail/126457/Elegy-of-the-Uprooting',
+    summaryZh:'《特洛伊妇女》与《哭泣的草原》在她看来是同一个离散故事。流亡不是题材，是她的人生。',
+    excerpts:[
+      { original:"It's exactly the same story of expatriation — 2500 years later.", zh:'这正是同一个背井离乡的故事——只是相隔了2500年。' },
+      { original:'Partings, expatriation, these are themes I know about in my own life…', zh:'离别、流亡，这些主题我在自己的人生里都亲历过……' } ] },
+  { year:'2007', source:'土耳其 Apaçık Radyo · Volkan Balkan', titleZh:'伊斯坦布尔访谈', lang:'土耳其语文字稿', url:'https://api.apacikradyo.com.tr/programlar/acik-dergi/eleni-karaindrou-ile-soylesi',
+    summaryZh:'为伊斯坦布尔音乐会受访：即兴与作曲、童年露天电影院、与哈齐达基斯在电台抢救口传音乐、流亡主题。',
+    excerpts:[] },
+  { year:'2009', source:'ECM《时光之尘》专辑文案', titleZh:'寻找影片的秘密密码', lang:'英文', url:'https://ecmrecords.com/product/dust-of-time-music-for-the-film-by-theo-angelopoulos-eleni-karaindrou/',
+    summaryZh:'她与安哲罗普洛斯最后一部合作。谈剧本带来的“感动的意外”，以及艾歇尔如何把100分钟音乐浓缩成45分钟专辑。',
+    excerpts:[ { original:"To write the music I had to look for the film's secret codes, I had to bring the essence of things to the surface…", zh:'为了写这部音乐，我必须寻找影片的秘密密码，把事物的本质带到表面上来……' } ] },
+  { year:'2012', source:'Cinezik · Benoît Basirico（戛纳）', titleZh:'纪念安哲罗普洛斯对谈', lang:'法语，有视频与文字稿', url:'https://www.cinezik.org/infos/affinfo.php?titre0=20120605192536',
+    summaryZh:'安哲罗普洛斯去世数月后，她在戛纳谈两人如何工作：他讲三小时故事，她次日清晨在钢琴上找到主题；音乐先于拍摄，编舞反过来依音乐而建。这是谈她工作方法最完整的一篇。',
+    excerpts:[
+      { original:'Theo était un conteur.', zh:'西奥是个讲故事的人。' },
+      { original:"L'idée est plus essentielle pour moi que l'image.", zh:'对我来说，观念比画面更本质。' } ] },
+  { year:'2013', source:'希腊语访谈 · Πόλυ Κρημνιώτη', titleZh:'可怜的希腊，他们把你带到了哪里', lang:'希腊语', url:'https://iteanet.blogspot.com/2013/02/e.html',
+    summaryZh:'危机年代的希腊、童年与钢琴、巴黎流亡、作品如马赛克、剧场关闭与长期合作者。',
+    excerpts:[
+      { original:'Η στιγμή της έμπνευσης είναι σαν ένα δώρο που σου χαρίζεται.', zh:'灵感降临的时刻，像一份赠予你的礼物。' },
+      { original:'Εγώ θα ονόμαζα την τέχνη λυτρωτική, είναι παρηγορία ψυχής.', zh:'我会称艺术为救赎——它是灵魂的慰藉。' } ] },
+  { year:'2013', source:'ECM《雅典音乐会》专辑文案', titleZh:'作品如马赛克', lang:'英文', url:'https://ecmrecords.com/product/concert-in-athens-eleni-karaindrou-kim-kashkashian-jan-garbarek-vangelis-christopoulos/',
+    summaryZh:'与加巴雷克、卡什卡希安重温戏剧音乐。她的每部作品都是一块瓷砖，拼图要用一生完成。',
+    excerpts:[ { original:'Each of my compositions seems to be part of a mosaic which takes on its ultimate form very slowly through the years.', zh:'我的每部作品都像是马赛克的一部分，它的最终形态，要用许多年慢慢显现。' } ] },
+  { year:'2017', source:'Monopoli · Χρήστος Σκυλλάκος', titleZh:'我用音乐驱除我所有的失去', lang:'希腊语', url:'https://www.monopoli.gr/2017/01/10/people/152537/elenh-karaindroy-xorkizw-oles-moy-tis-apwleies-mesa-apo-thn-moysikh-moy/',
+    summaryZh:'谈清唱剧《大卫》、忧郁与哀悼之别、艺术家等于天赋加阅历加纪律、1968年的巴黎。',
+    excerpts:[
+      { original:'Την τέχνη δεν την κατανοούμε. Την τέχνη ή την εισπράττουμε ή δεν την εισπράττουμε.', zh:'艺术不是用来理解的。艺术，我们要么接收它，要么没有。' },
+      { original:'Δεν βλέπω τον εαυτό μου σαν επαγγελματία. Δεν με ενδιαφέρουν τα λεφτά. Γιατί έτσι είμαι ελεύθερη.', zh:'我不把自己看作职业者。钱不让我感兴趣。正因如此，我是自由的。' } ] },
+  { year:'2018', source:'ERT 第二套广播', titleZh:'用他们自己的话 · 四集自述', lang:'希腊语音频', url:'https://www.yumpu.com/en/document/view/59901904/-12/2',
+    summaryZh:'四小时第一人称口述自传：巴黎岁月、哈齐达基斯的第三套节目、最初的歌曲、安哲罗普洛斯、戏剧音乐。目前无公开回放，链接为节目预告。',
+    excerpts:[] },
+  { year:'2019', source:'Fragile / Fileleftheros · Γιάννης Παναγόπουλος', titleZh:'我不在体制内运作', lang:'希腊语', url:'https://fragilemag.gr/eleni-karaindrou-mousiki/',
+    summaryZh:'在家中受访：拒绝体制、1982年自费发行《罗莎》、穆阿瓦德与马阿迪、《疯狂的麦克斯》用她的音乐。',
+    excerpts:[ { original:'Δεν έχω γράψει ποτέ για ταινία βλέποντας εικόνες.', zh:'我从未看着画面为电影写音乐。' } ] },
+  { year:'2019', source:'Kouti Pandoras · Αντώνης Μποσκοΐτης', titleZh:'她讲述自己的一生', lang:'希腊语', url:'https://www.koutipandoras.gr/article/i-eleni-karaindroy-afigeitai-ti-zoi-tis-oli-sto-koutipandorasgr/',
+    summaryZh:'最长的一篇人生访谈：一生没有经纪人、只应邀演出、安哲罗普洛斯之死与未完成的《另一片海》、1967年逃离军政府。',
+    excerpts:[ { original:'Δεν υπήρχε, δεν υπάρχει και δεν θα υπάρξει μάνατζερ στη ζωή μου.', zh:'我的生命里没有过经纪人，现在没有，将来也不会有。' } ] },
+  { year:'2019', source:'ECM《众鸟》专辑文案', titleZh:'未知的意象与感受', lang:'英文', url:'https://arta.cz/index.php?p=shop_item&site=default&id=ECM2634',
+    summaryZh:'穆阿瓦德的话剧为她打开新视野；主题源自13世纪哀叹君士坦丁堡陷落的歌谣。',
+    excerpts:[ { original:'…creating within me images and feelings unknown.', zh:'……在我内心创造出从未有过的意象与感受。' } ] },
+  { year:'2020', source:'LIFO · M. Hulot', titleZh:'时不时要纵身跃入虚空', lang:'希腊语', url:'https://eimaistahaimou.blogspot.com/2022/11/m-hulot-wwwlifogr-25112020.html',
+    summaryZh:'第一人称人生叙述：泰希奥童年、雅典的露天电影院、丧母、即兴是最高艺术、亲自打电话到奥斯陆找加巴雷克、欢迎免费下载。',
+    excerpts:[
+      { original:'Προσπαθώ να κρατήσω αυτό το άφθαρτο: να είμαι ο εαυτός μου χωρίς εξαρτήσεις.', zh:'我努力守住那件不朽之物：做我自己，不依附任何人。' },
+      { original:'Δεν θέλω να είμαι επαγγελματίας σε τίποτα.', zh:'我不想在任何事情上成为职业者。' } ] },
+  { year:'2021', source:'World Soundtrack Awards 终身成就奖', titleZh:'根特获奖声明', lang:'英文', url:'https://www.filmfestivals.com/blog/awardswatch/world_soundtrack_awards_2021_will_honour_greek_composer_eleni_karaindrou',
+    summaryZh:'她把终身成就奖分享给合作过的导演们，尤其是合作八部电影的安哲罗普洛斯，和三十年的伙伴艾歇尔。',
+    excerpts:[ { original:'I would like to share this award with all directors I worked with. But especially Theo Angelopoulos with whom I worked on eight films.', zh:'我想把这个奖分享给所有与我合作过的导演。尤其是西奥·安哲罗普洛斯——我与他合作了八部电影。' } ] },
+  { year:'2021', source:'Eretikos · Γιάννης Παναγόπουλος', titleZh:'根特获奖之后', lang:'希腊语', url:'https://yellowradio.gr/i-eleni-kara%ce%90ndrou-vraveftike-sti-gan/',
+    summaryZh:'终身成就奖、疫情期间为泰伦斯·马利克作曲、与穆阿瓦德的下一部合作。她说：这不是工作，从来不是。',
+    excerpts:[
+      { original:'Δεν το θεωρώ δουλειά. Δεν το θεώρησα ποτέ δουλειά.', zh:'我不认为这是工作。我从来没认为这是工作。' },
+      { original:'Όπως και στον έρωτα έτσι και εδώ, αν δεν υπάρχει καταπληκτική χημεία δεν θα προχωρήσω.', zh:'就像爱情一样：如果没有奇妙的化学反应，我不会继续。' } ] },
+  { year:'无日期', source:'ECM 艺人页', titleZh:'寻找内在的节奏', lang:'英文', url:'https://ecmrecords.com/artists/eleni-karaindrou/',
+    summaryZh:'她的标志性自述：与摄影机运动的关系，重于与剧本的关系；童年山村的声音世界——风、石板屋顶上的雨、夜莺、雪的静默。',
+    excerpts:[
+      { original:"My relationship to the movement of the camera is, fundamentally, more important than my relationship to the screenplay… I'm looking for the rhythm inside.", zh:'我与摄影机运动的关系，从根本上说，比我与剧本的关系更重要……我在寻找内在的节奏。' },
+      { original:'The music of the wind, rain on the slate roof, running water. The nightingale’s singing. And then the silence of the snow.', zh:'风的音乐，石板屋顶上的雨声，流水。夜莺的歌唱。然后，是雪的静默。' } ] },
+]
+
+export const interviewInventory: InventoryItem[] = [
+  { year:'1996', source:'Time 国际版', titleZh:'《尤利西斯的凝视》特稿', lang:'英文', url:'http://www.musicolog.com/eleni_ulysses.asp' },
+  { year:'约1998', source:'ECM《永恒与一日》文案', titleZh:'艾歇尔把电影音乐变成新作品', lang:'英文', url:'https://ecmrecords.com/product/eternity-and-a-day-film-by-theo-angelopoulos-eleni-karaindrou/' },
+  { year:'1999', source:'FolkWorld', titleZh:'未被发现的瑰宝', lang:'英文', url:'https://www.folkworld.eu/9/e/eleni.html' },
+  { year:'2000', source:'纪录片', titleZh:'《永恒的终结》——《永恒与一日》拍摄记录', lang:'希腊语', url:'https://www.movieforums.com/movies/947094-the-end-of-an-eternity.html', note:'无合法公开流媒体' },
+  { year:'2004', source:'ECM《哭泣的草原》文案', titleZh:'智识的亲和', lang:'英文', url:'https://ecmrecords.com/product/the-weeping-meadow-film-by-theo-angelopoulos-eleni-karaindrou/' },
+  { year:'2006', source:'ECM《离散挽歌》文案', titleZh:'相隔2500年的同一个故事', lang:'英文', url:'https://www.marbecks.co.nz/detail/126457/Elegy-of-the-Uprooting' },
+  { year:'2007', source:'Apaçık Radyo（伊斯坦布尔）', titleZh:'电台访谈文字稿', lang:'土耳其语', url:'https://api.apacikradyo.com.tr/programlar/acik-dergi/eleni-karaindrou-ile-soylesi' },
+  { year:'2009', source:'ECM《时光之尘》文案', titleZh:'寻找影片的秘密密码', lang:'英文', url:'https://ecmrecords.com/product/dust-of-time-music-for-the-film-by-theo-angelopoulos-eleni-karaindrou/' },
+  { year:'2009', source:'纪录片《Sounds and Silence》', titleZh:'与曼弗雷德·艾歇尔同行', lang:'多语种', url:'https://www.youtube.com/watch?v=JB751WidCPE', note:'预告片；正片为ECM影碟' },
+  { year:'2012', source:'Cinezik（戛纳）', titleZh:'纪念安哲罗普洛斯对谈', lang:'法语', url:'https://www.cinezik.org/infos/affinfo.php?titre0=20120605192536' },
+  { year:'2012', source:'Cannes Soundtrack', titleZh:'戛纳对谈视频', lang:'法语', url:'https://www.youtube.com/watch?v=gcfTt2_HR0M' },
+  { year:'2013', source:'Πόλυ Κρημνιώτη', titleZh:'可怜的希腊，他们把你带到了哪里', lang:'希腊语', url:'https://iteanet.blogspot.com/2013/02/e.html' },
+  { year:'2013', source:'Musiques Nouvelles / Flagey', titleZh:'记忆之梦（法语小传）', lang:'法语', url:'https://www.musiquesnouvelles.com/fr/Saisons/2012-2013/Eleni_Karaindrou_-_La_poussiere_du_temps/650/' },
+  { year:'2013', source:'France Musique', titleZh:'与艾莲妮·卡兰德若共度一晚', lang:'法语', url:'https://www.cinezik.org/infos/affinfo.php?titre0=20110918014545', note:'原回放已失效' },
+  { year:'2013', source:'ECM《雅典音乐会》文案', titleZh:'作品如马赛克', lang:'英文', url:'https://ecmrecords.com/product/concert-in-athens-eleni-karaindrou-kim-kashkashian-jan-garbarek-vangelis-christopoulos/' },
+  { year:'2014', source:'LIFO', titleZh:'巴黎岁月与哈齐达基斯', lang:'希腊语', url:'http://www.lifo.gr/mag/features/4139' },
+  { year:'2017', source:'Monopoli', titleZh:'我用音乐驱除我所有的失去', lang:'希腊语', url:'https://www.monopoli.gr/2017/01/10/people/152537/elenh-karaindroy-xorkizw-oles-moy-tis-apwleies-mesa-apo-thn-moysikh-moy/' },
+  { year:'2017', source:'ERT《Art Week》', titleZh:'电视访谈：谈《大卫》', lang:'希腊语视频', url:'https://www.youtube.com/watch?v=mCBsWiCZbjc' },
+  { year:'2018', source:'ERT 第二套', titleZh:'用他们自己的话 · 四集自述', lang:'希腊语音频', url:'https://www.yumpu.com/en/document/view/59901904/-12/2', note:'无公开回放' },
+  { year:'2018', source:'法新社 AFP', titleZh:'雅典女人在科林剧院上演她的音乐', lang:'法语', url:'https://www.francetransactions.com/actus/revue-de-presse/l-athenienne-eleni-karaindrou-met-sa-musique-en-scene-au-theatre-de-la-colline.html', note:'转载为节选' },
+  { year:'2018', source:'Financial Tribune', titleZh:'致导演马阿迪的信', lang:'英文', url:'https://financialtribune.com/articles/art-and-culture/80699/greek-composer-karaindrou-collaborates-in-ma-adi-s-love-story' },
+  { year:'2019', source:'Pemptousia', titleZh:'三集视频访谈', lang:'希腊语视频', url:'https://www.pemptousia.gr/video/mousiki-pou-plimmirizi-apo-chromata-ke-rithmous/?subject=litourgika-kimena' },
+  { year:'2019', source:'Fragile / Fileleftheros', titleZh:'我不在体制内运作', lang:'希腊语', url:'https://fragilemag.gr/eleni-karaindrou-mousiki/' },
+  { year:'2019', source:'ΘΕΑΤΗΣ · Σταυρακίδης', titleZh:'做不相信的事，会让我灵魂受损', lang:'希腊语', url:'https://www.otheatis.gr/2026/10/eleni-karaindroy-tha-moy-stoixize-psyxika-an-ekana-kati-poy-den-to-pisteya.html' },
+  { year:'2019', source:'Kouti Pandoras', titleZh:'她讲述自己的一生', lang:'希腊语', url:'https://www.koutipandoras.gr/article/i-eleni-karaindroy-afigeitai-ti-zoi-tis-oli-sto-koutipandorasgr/' },
+  { year:'2019', source:'ECM《众鸟》文案与短片', titleZh:'未知的意象与感受', lang:'英文/视频', url:'https://www.youtube.com/watch?v=lR4H_f-4pXo' },
+  { year:'2020', source:'LIFO · M. Hulot', titleZh:'时不时要纵身跃入虚空', lang:'希腊语', url:'https://eimaistahaimou.blogspot.com/2022/11/m-hulot-wwwlifogr-25112020.html' },
+  { year:'2020', source:'ERT 第一套', titleZh:'在夜的书页上书写', lang:'希腊语音频', url:'https://www.zoornalistas.com/2020_10_18_archive.html', note:'无公开回放' },
+  { year:'2021', source:'World Soundtrack Awards', titleZh:'终身成就奖声明与颁奖现场', lang:'英文/视频', url:'https://www.youtube.com/watch?v=9jaezcNVtAw' },
+  { year:'2021', source:'Eretikos', titleZh:'根特获奖之后', lang:'希腊语', url:'https://yellowradio.gr/i-eleni-kara%ce%90ndrou-vraveftike-sti-gan/' },
+  { year:'2021', source:'ECM', titleZh:'艾莲妮·卡兰德若八十岁', lang:'英文', url:'https://ecmrecords.com/eleni-karaindrou-at-80/' },
+  { year:'1970年代', source:'ERT 民族音乐学节目', titleZh:'她采访雷贝蒂科大师万瓦卡里斯', lang:'希腊语录音', url:'https://www.youtube.com/watch?v=QMKLRU1670k', note:'她是采访者' },
+]

@@ -44,3 +44,18 @@ input{border:1px solid var(--line);background:#fff;border-radius:999px;padding:1
 .films{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;color:#42545e}
 footer{background:var(--deep);color:#c7d3d9;padding:56px clamp(20px,5vw,72px);font-size:14px}footer a{color:#e8f0f3}footer strong{color:#fff;letter-spacing:.08em}
 @media(max-width:760px){nav{gap:13px}nav a:nth-child(4){display:none}.two,.albumDetail{scroll-margin-top:84px;grid-template-columns:1fr}.sectionHead{display:block}input{width:100%;margin-top:18px}.tracklist{columns:1}.eternityList button{grid-template-columns:38px 1fr 22px}.eternityList button small{display:none}.trackBody{padding-left:42px}.films{grid-template-columns:1fr}.cover.large{max-width:100%}}
+.interviewList{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin:42px 0 64px}
+.interviewCard{background:#fff;border:1px solid var(--line);padding:28px;display:flex;flex-direction:column}
+.interviewMeta{color:var(--accent);font-size:13px;letter-spacing:.1em;margin:0 0 8px}
+.interviewCard h3{font-size:23px;margin:0 0 12px;font-weight:600}
+.interviewSummary{color:#42545e;margin:0 0 18px}
+.excerpt{border-top:1px dotted var(--line);padding:16px 0 4px}
+.excerpt blockquote{margin:0 0 8px;color:#5a6d76;font-style:italic;line-height:1.7}
+.excerpt p{margin:0 0 12px;color:var(--ink)}
+.interviewCard>a{margin-top:auto;padding-top:14px}
+.inventoryNote{color:var(--muted);max-width:760px}
+.inventory{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid var(--line)}
+.inventory li{display:grid;grid-template-columns:92px 1fr;gap:18px;padding:13px 2px;border-bottom:1px dotted var(--line);align-items:baseline}
+.inventory li>span{color:#8ba0a9;font-size:14px}
+.inventory small{display:block;color:var(--muted);font-size:13px}
+@media(max-width:760px){.interviewList{grid-template-columns:1fr}nav a:nth-child(3){display:none}.inventory li{grid-template-columns:64px 1fr}}

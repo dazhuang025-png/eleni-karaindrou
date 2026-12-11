@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { albums, eternityTracks, type Album, type EternityTrack } from './data'
+import { featuredInterviews, interviewInventory } from './interviews'
 
 const themes = [
   { name: '流亡', text: '离开故土的人，行李里总带着一首旧歌。她的旋律常常从远处来，像隔着海听见的呼唤。', works: '尤利西斯的凝视 · 离散挽歌 · 众鸟' },
@@ -34,7 +35,7 @@ export default function App() {
   return <div>
     <header className="topbar">
       <a className="brand" href="#top">艾莲妮·卡兰德若</a>
-      <nav><a href="#her">她</a><a href="#albums">专辑</a><a href="#eternity">永恒与一日</a><a href="#language">音乐语言</a><a href="#friendship">友谊</a></nav>
+      <nav><a href="#her">她</a><a href="#albums">专辑</a><a href="#eternity">永恒与一日</a><a href="#language">音乐语言</a><a href="#interviews">访谈</a><a href="#friendship">友谊</a></nav>
     </header>
     <main id="top">
       <section className="hero">
@@ -98,6 +99,31 @@ export default function App() {
         <div className="themeGrid">{themes.map(t => <article key={t.name}><h3>{t.name}</h3><p>{t.text}</p><small>{t.works}</small></article>)}</div>
         <h3 className="subhead">乐器图鉴</h3>
         <div className="instrumentGrid">{instruments.map(x => <article key={x.name}><strong>{x.name}</strong><small>{x.en}</small><p>{x.text}</p></article>)}</div>
+      </section>
+
+      <section id="interviews" className="section">
+        <p className="eyebrow">访谈 · 她说</p><h2>她自己的话</h2>
+        <p className="lead narrow">她很少接受访谈，话也不多。这里收集网上能找到的访谈与自述：每篇有中文提要，选她最要紧的几句话原文与中文对照。完整访谈请点原文链接，到出处去读。</p>
+        <div className="interviewList">
+          {featuredInterviews.map((it, i) => <article key={i} className="interviewCard">
+            <p className="interviewMeta">{it.year} · {it.source} · {it.lang}</p>
+            <h3>{it.titleZh}</h3>
+            <p className="interviewSummary">{it.summaryZh}</p>
+            {it.excerpts.map((ex, j) => <div key={j} className="excerpt">
+              <blockquote>{ex.original}</blockquote>
+              <p>{ex.zh}</p>
+            </div>)}
+            <a href={it.url} target="_blank" rel="noreferrer">读原文</a>
+          </article>)}
+        </div>
+        <h3 className="subhead">全部访谈与谈话清单</h3>
+        <p className="inventoryNote">英文、希腊语、法语、土耳其语，文字、广播与视频。希腊语广播多无回放，视频多无中文字幕，标注在每条之后。</p>
+        <ul className="inventory">
+          {interviewInventory.map((it, i) => <li key={i}>
+            <span>{it.year}</span>
+            <div><a href={it.url} target="_blank" rel="noreferrer">{it.titleZh}</a><small>{it.source} · {it.lang}{it.note ? ` · ${it.note}` : ''}</small></div>
+          </li>)}
+        </ul>
       </section>
 
       <section id="friendship" className="section two friendship">
