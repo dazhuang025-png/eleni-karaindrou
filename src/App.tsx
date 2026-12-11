@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { albums, eternityTracks, type Album, type EternityTrack } from './data'
+import { albums, eternityTracks, type Album } from './data'
+import { trackGuides, type TrackGuide } from './trackGuides'
 import { featuredInterviews, interviewInventory } from './interviews'
 
 const themes = [
@@ -32,10 +33,15 @@ export default function App() {
   const [query, setQuery] = useState('')
   const [openTrack, setOpenTrack] = useState<number | null>(0)
   const filtered = useMemo(() => albums.filter(a => !query || `${a.title} ${a.titleZh} ${a.year} ${a.tracks.join(' ')}`.toLowerCase().includes(query.toLowerCase())), [query])
+  const guides: TrackGuide[] = selected.id === 'eternity-and-a-day'
+    ? eternityTracks.map(t => ({ title: t.title, titleZh: t.titleZh, duration: t.duration, instruments: t.instruments, guideZh: t.guideZh, contextZh: t.filmZh, listenUrl: t.listenUrl }))
+    : (trackGuides[selected.id] || [])
+  const selectAlbum = (a: Album) => { setSelected(a); setOpenTrack(0); requestAnimationFrame(() => document.getElementById('album-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' })) }
+  const goEternity = (e: React.MouseEvent) => { e.preventDefault(); const a = albums.find(x => x.id === 'eternity-and-a-day'); if (a) selectAlbum(a) }
   return <div>
     <header className="topbar">
       <a className="brand" href="#top">艾莲妮·卡兰德若</a>
-      <nav><a href="#her">她</a><a href="#albums">专辑</a><a href="#eternity">永恒与一日</a><a href="#language">音乐语言</a><a href="#interviews">访谈</a><a href="#friendship">友谊</a></nav>
+      <nav><a href="#her">她</a><a href="#albums">专辑</a><a href="#albums" onClick={goEternity}>永恒与一日</a><a href="#language">音乐语言</a><a href="#interviews">访谈</a><a href="#friendship">友谊</a></nav>
     </header>
     <main id="top">
       <section className="hero">
@@ -43,7 +49,7 @@ export default function App() {
         <h1>雾、海，与<br/>回不去的故乡</h1>
         <p className="subtitle">艾莲妮·卡兰德若中文音乐档案 · 12张核心专辑 · 239首曲目</p>
         <p className="lead">她的音乐离开电影依然完整。这里以作曲家本人为中心，逐张专辑听她的主题如何诞生、变奏，又如何一次次回到流亡、海与母亲。</p>
-        <div className="heroLinks"><a href="#eternity">从《永恒与一日》听起</a><a href="#albums">浏览全部专辑</a></div>
+        <div className="heroLinks"><a href="#albums" onClick={goEternity}>从《永恒与一日》听起</a><a href="#albums">浏览全部专辑</a></div>
       </section>
 
       <section id="her" className="section two">
@@ -60,7 +66,7 @@ export default function App() {
         <div className="sectionHead"><div><p className="eyebrow">专辑作为作品</p><h2>十二张核心专辑</h2><p>按年代排列。电影与戏剧是这些作品的来处，音乐本身才是主角。</p></div>
         <input aria-label="搜索专辑或曲目" placeholder="搜索专辑、曲目…" value={query} onChange={e => setQuery(e.target.value)} /></div>
         <div className="albumGrid">
-          {filtered.map(a => <button key={a.id} className={`albumCard ${selected.id === a.id ? 'active' : ''}`} onClick={() => { setSelected(a); requestAnimationFrame(() => document.getElementById('album-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' })) }}>
+          {filtered.map(a => <button key={a.id} className={`albumCard ${selected.id === a.id ? 'active' : ''}`} onClick={() => selectAlbum(a)}>
             <Cover album={a} /><span className="year">{a.year}</span><strong>{a.titleZh}</strong><small>{a.title}</small><em>{a.tracks.length} 首{a.collaboration ? ' · 与安哲罗普洛斯合作' : ''}</em>
           </button>)}
         </div>
@@ -71,28 +77,23 @@ export default function App() {
             <h3>{selected.titleZh}</h3><p className="original">{selected.title}</p>
             <p className="intro">{selected.introZh}</p>
             {selected.appleUrl && <a className="listen" href={selected.appleUrl} target="_blank" rel="noreferrer">在 Apple Music 聆听</a>}
-            <ol className="tracklist">{selected.tracks.map((t, i) => <li key={i}><span>{String(i + 1).padStart(2, '0')}</span>{t}</li>)}</ol>
+            <div className="eternityList albumTracks">
+              {guides.map((t, i) => <article key={`${selected.id}-${i}`} className={openTrack === i ? 'open' : ''}>
+                <button onClick={() => setOpenTrack(openTrack === i ? null : i)}>
+                  <span>{String(i + 1).padStart(2, '0')}</span><strong>{t.titleZh}</strong><small>{t.title}{t.duration ? ` · ${t.duration}` : ''}</small><b>{openTrack === i ? '−' : '+'}</b>
+                </button>
+                {openTrack === i && <div className="trackBody">
+                  {t.instruments && <p><label>乐器</label>{t.instruments}</p>}
+                  <p><label>导聆</label>{t.guideZh}</p>
+                  {t.contextZh && <p><label>来处</label>{t.contextZh}</p>}
+                  {t.listenUrl && <a href={t.listenUrl} target="_blank" rel="noreferrer">聆听这首曲子</a>}
+                </div>}
+              </article>)}
+            </div>
           </div>
         </article>
       </section>
 
-      <section id="eternity" className="section eternity">
-        <p className="eyebrow">打样专辑 · 1998</p><h2>永恒与一日</h2>
-        <p className="lead narrow">一位诗人走完人生的最后一天，雾、海与未说出口的话。十八首曲子逐首导聆：曲名、乐器、主题变奏，以及它在电影中轻轻落下的位置。</p>
-        <div className="eternityList">
-          {eternityTracks.map((t: EternityTrack, i: number) => <article key={i} className={openTrack === i ? 'open' : ''}>
-            <button onClick={() => setOpenTrack(openTrack === i ? null : i)}>
-              <span>{String(i + 1).padStart(2, '0')}</span><strong>{t.titleZh}</strong><small>{t.title}{t.duration ? ` · ${t.duration}` : ''}</small><b>{openTrack === i ? '−' : '+'}</b>
-            </button>
-            {openTrack === i && <div className="trackBody">
-              {t.instruments && <p><label>乐器</label>{t.instruments}</p>}
-              <p><label>导聆</label>{t.guideZh}</p>
-              {t.filmZh && <p><label>电影里</label>{t.filmZh}</p>}
-              {t.listenUrl && <a href={t.listenUrl} target="_blank" rel="noreferrer">聆听这首曲子</a>}
-            </div>}
-          </article>)}
-        </div>
-      </section>
 
       <section id="language" className="section">
         <p className="eyebrow">音乐语言</p><h2>主题与乐器</h2>
