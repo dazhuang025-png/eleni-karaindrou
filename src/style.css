@@ -59,3 +59,17 @@ footer{background:var(--deep);color:#c7d3d9;padding:56px clamp(20px,5vw,72px);fo
 .inventory li>span{color:#8ba0a9;font-size:14px}
 .inventory small{display:block;color:var(--muted);font-size:13px}
 @media(max-width:760px){.interviewList{grid-template-columns:1fr}nav a:nth-child(3){display:none}.inventory li{grid-template-columns:64px 1fr}}
+.themeBanner{margin:8px 0 0}
+.themeBanner img{width:100%;aspect-ratio:21/8;object-fit:cover;display:block;filter:saturate(.82)}
+.themeBanner figcaption{color:var(--muted);font-size:12px;text-align:right;padding-top:6px}
+.themeBanner figcaption a{color:var(--muted)}
+.instrumentGrid article{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.instrumentGrid article>strong{padding:20px 24px 0}
+.instrumentGrid article>small{padding:0 24px}
+.instrumentGrid article>p{padding:0 24px 8px}
+.instrumentPhoto{margin:0;background:#e8edef}
+.instrumentPhoto img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.instrumentPhoto figcaption{font-size:11px;line-height:1.5;color:var(--muted);padding:6px 12px;text-align:right;background:#f8fafa}
+.instrumentPhoto figcaption a{color:var(--muted);text-decoration:none}
+.instrumentPhoto figcaption a:hover{text-decoration:underline}
+@media(max-width:760px){.themeBanner img{aspect-ratio:16/10}.instrumentPhoto img{aspect-ratio:16/10}}

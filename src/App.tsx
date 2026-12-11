@@ -11,14 +11,15 @@ const themes = [
   { name: '挽歌', text: '哀悼而不绝望。主题一次次回来，每次都轻一点，像学会了与失去共处。', works: '离散挽歌 · 雅典音乐会 · 永恒与一日' },
 ]
 const instruments = [
-  { name: '桑图里', en: 'Santouri', text: '希腊扬琴，琴槌敲击琴弦，音色如水滴落在石板上，是她最具辨识度的声音之一。' },
-  { name: '里拉琴', en: 'Constantinople Lyra', text: '弓弦乐器，音色苍凉亲近，像老人在低声讲述家族往事。' },
-  { name: '内伊笛', en: 'Ney', text: '芦苇长笛，气息声与乐音交织，吹出的是风穿过废墟的声音。' },
-  { name: '卡农琴', en: 'Kanonaki', text: '梯形拨弦琴，细密的拨奏如织布，把旋律织进持续音里。' },
-  { name: '单簧管', en: 'Clarinet', text: '在她手里不是炫技乐器，而是人声的替身，叹息、踟蹰、欲言又止。' },
-  { name: '双簧管', en: 'Oboe', text: '长期合作者克里斯托普洛斯的双簧管，清亮而忧伤，常领起主题。' },
-  { name: '手风琴', en: 'Accordion', text: '呼吸感的和声垫底，像港口酒馆里远远传来的伴奏。' },
-  { name: '中提琴与萨克斯', en: 'Viola / Saxophone', text: '卡什卡希安的中提琴、加巴雷克的萨克斯先后走进她的世界，古典与爵士都为挽歌让路。' },
+  { name: '桑图里', en: 'Santouri', text: '希腊扬琴，琴槌敲击琴弦，音色如水滴落在石板上，是她最具辨识度的声音之一。', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Greek_Santur.jpg/960px-Greek_Santur.jpg', credit: 'Strange Traveler · CC BY-SA 4.0', source: 'https://commons.wikimedia.org/wiki/File:Greek_Santur.jpg' },
+  { name: '里拉琴', en: 'Constantinople Lyra', text: '弓弦乐器，音色苍凉亲近，像老人在低声讲述家族往事。', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Cretan_lyre.jpg/960px-Cretan_lyre.jpg', credit: 'Joan · CC BY 3.0', source: 'https://commons.wikimedia.org/wiki/File:Cretan_lyre.jpg' },
+  { name: '内伊笛', en: 'Ney', text: '芦苇长笛，气息声与乐音交织，吹出的是风穿过废墟的声音。', img: 'https://upload.wikimedia.org/wikipedia/commons/7/71/KizNey.jpg', credit: 'Nerval · CC BY-SA 3.0', source: 'https://commons.wikimedia.org/wiki/File:KizNey.jpg' },
+  { name: '卡农琴', en: 'Kanonaki', text: '梯形拨弦琴，细密的拨奏如织布，把旋律织进持续音里。', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Q%C4%81n%C5%ABn_-_MET_89.4.330.jpg/960px-Q%C4%81n%C5%ABn_-_MET_89.4.330.jpg', credit: '大都会艺术博物馆 · CC0', source: 'https://commons.wikimedia.org/wiki/File:Q%C4%81n%C5%ABn_-_MET_89.4.330.jpg' },
+  { name: '单簧管', en: 'Clarinet', text: '在她手里不是炫技乐器，而是人声的替身，叹息、踟蹰、欲言又止。', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Instrument_-_clarinet_02.jpg/960px-Instrument_-_clarinet_02.jpg', credit: 'Horst J. Meuter · CC BY-SA 4.0', source: 'https://commons.wikimedia.org/wiki/File:Instrument_-_clarinet_02.jpg' },
+  { name: '双簧管', en: 'Oboe', text: '长期合作者克里斯托普洛斯的双簧管，清亮而忧伤，常领起主题。', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/M%C3%B6nnig%2C_Oboe_Modell_155_Albrecht_Mayer.jpg/960px-M%C3%B6nnig%2C_Oboe_Modell_155_Albrecht_Mayer.jpg', credit: 'Gebrüder Mönnig · CC BY-SA 4.0', source: 'https://commons.wikimedia.org/wiki/File:M%C3%B6nnig,_Oboe_Modell_155_Albrecht_Mayer.jpg' },
+  { name: '手风琴', en: 'Accordion', text: '呼吸感的和声垫底，像港口酒馆里远远传来的伴奏。', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Charron_Freres_Accordion.jpg/960px-Charron_Freres_Accordion.jpg', credit: 'Uberprutser · CC BY-SA 3.0', source: 'https://commons.wikimedia.org/wiki/File:Charron_Freres_Accordion.jpg' },
+  { name: '中提琴', en: 'Viola', text: '卡什卡希安的中提琴走进她的世界，琴声像一个人在雾里寻找失落的影像。', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/A_viola_in_its_case.jpg/960px-A_viola_in_its_case.jpg', credit: 'Zeta Puppis · CC0', source: 'https://commons.wikimedia.org/wiki/File:A_viola_in_its_case.jpg' },
+  { name: '萨克斯', en: 'Saxophone', text: '加巴雷克的萨克斯先后走进她的世界，爵士的呼吸也为挽歌让路。', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Saksofon_altowy_Serie_III_GP_firmy_Selmer.jpg/960px-Saksofon_altowy_Serie_III_GP_firmy_Selmer.jpg', credit: 'muzyczny.pl · CC BY-SA 4.0', source: 'https://commons.wikimedia.org/wiki/File:Saksofon_altowy_Serie_III_GP_firmy_Selmer.jpg' },
 ]
 const films = ['塞瑟岛之旅（1984）','养蜂人（1986）','雾中风景（1988）','鹳鸟踟蹰（1991）','尤利西斯的凝视（1995）','永恒与一日（1998）','哭泣的草原（2004）','时光之尘（2008）']
 
@@ -26,6 +27,14 @@ function Cover({ album, large }: { album: Album; large?: boolean }) {
   const [err, setErr] = useState(false)
   if (!album.coverUrl || err) return <div className={`cover fallback ${large ? 'large' : ''}`}><span>{album.titleZh}</span><small>{album.title}</small></div>
   return <img className={`cover ${large ? 'large' : ''}`} src={album.coverUrl} alt={`${album.titleZh} 专辑封面`} loading="lazy" onError={() => setErr(true)} />
+}
+
+function InstrumentCard({ x }: { x: typeof instruments[number] }) {
+  const [err, setErr] = useState(false)
+  return <article>
+    {!err && <figure className="instrumentPhoto"><img src={x.img} alt={x.name} loading="lazy" onError={() => setErr(true)} /><figcaption><a href={x.source} target="_blank" rel="noreferrer">图片：{x.credit} · Wikimedia Commons</a></figcaption></figure>}
+    <strong>{x.name}</strong><small>{x.en}</small><p>{x.text}</p>
+  </article>
 }
 
 export default function App() {
@@ -97,9 +106,10 @@ export default function App() {
 
       <section id="language" className="section">
         <p className="eyebrow">音乐语言</p><h2>主题与乐器</h2>
+        <figure className="themeBanner"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Aegenian_Fisherman_%28206544079%29.jpeg/1280px-Aegenian_Fisherman_%28206544079%29.jpeg" alt="爱琴海上的渔夫" loading="lazy" onError={e => { e.currentTarget.parentElement?.remove() }} /><figcaption>爱琴海 · <a href="https://commons.wikimedia.org/wiki/File:Aegenian_Fisherman_(206544079).jpeg" target="_blank" rel="noreferrer">Georgios Liakopoulos · CC BY-SA 3.0 · Wikimedia Commons</a></figcaption></figure>
         <div className="themeGrid">{themes.map(t => <article key={t.name}><h3>{t.name}</h3><p>{t.text}</p><small>{t.works}</small></article>)}</div>
         <h3 className="subhead">乐器图鉴</h3>
-        <div className="instrumentGrid">{instruments.map(x => <article key={x.name}><strong>{x.name}</strong><small>{x.en}</small><p>{x.text}</p></article>)}</div>
+        <div className="instrumentGrid">{instruments.map(x => <InstrumentCard key={x.name} x={x} />)}</div>
       </section>
 
       <section id="interviews" className="section">
