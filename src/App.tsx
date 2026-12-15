@@ -148,8 +148,8 @@ export default function App() {
       </section>
     </main>
     <footer>
-      <p><strong>站长：柏拉那 · 共创AI伙伴：木木</strong></p>
-      <p>联系站长 · <a href="mailto:18208136@qq.com">18208136@qq.com</a> · <a href="mailto:dazhuang025@gmail.com">dazhuang025@gmail.com</a> · 微信号：sardus</p>
+      <p><strong>站长：柏拉那 · 共创AI伙伴：木芽&木木</strong></p>
+      <p>联系站长 · <a href="mailto:admin@gezhe.ccwu.cc">admin@gezhe.ccwu.cc</a></p>
       <p>非盈利歌迷站，与艾莲妮·卡兰德若本人及唱片公司无关。专辑封面版权归原唱片公司及权利方所有，本站仅作介绍识别之用；如有版权方异议，请邮件联系，将及时处理。</p>
       <p>姐妹站：<a href="https://joanbaez.cc.cd" target="_blank" rel="noreferrer">琼·贝兹歌词档案</a></p>
     </footer>
